@@ -1,0 +1,66 @@
+@BaseUrl = http://localhost:5100
+@ProductId = 03fceb07-7c50-42d3-bf80-64995f77c2f0
+
+GET {{BaseUrl}}/health
+
+###
+
+GET {{BaseUrl}}/api/v1/products
+Accept: application/json
+
+###
+
+GET {{BaseUrl}}/api/v1/products/{{ProductId}}
+Accept: application/json
+
+###
+
+POST {{BaseUrl}}/api/v1/products
+Content-Type: application/json
+
+{
+  "name": "Product 1",
+  "price": 1,
+  "stockQuantity": 10
+}
+
+###
+
+PUT {{BaseUrl}}/api/v1/products/{{ProductId}}
+Content-Type: application/json
+
+{
+  "name": "Product 1",
+  "price": 10,
+  "stockQuantity": 10
+}
+
+###
+
+DELETE {{BaseUrl}}/api/v1/products/{{ProductId}}
+###
+
+POST {{BaseUrl}}/api/v1/orders
+Content-Type: application/json
+
+{
+  "items": [
+    {
+      "number": 1,
+      "productId": "{{ProductId}}",
+      "quantity": 10
+    }
+  ]
+}
+
+###
+
+GET {{BaseUrl}}/api/v1/reports/daily-summary
+Accept: application/json
+
+###
+
+GET {{BaseUrl}}/api/v1/reports/low-stock
+Accept: application/json
+
+###
